@@ -1,0 +1,41 @@
+/* International legal services only: warm ivory from reference, not the dark criminal practice template. */
+body[data-page="international-legal"] .practice-layout-4 .practice-masthead {
+  background: #f6eee8;
+}
+body[data-page="international-legal"] .practice-layout-4 .practice-masthead::before {
+  border-color: #b697672e;
+}
+body[data-page="international-legal"] .practice-layout-4 .practice-hero-copy h1,
+body[data-page="international-legal"] .practice-layout-4 .practice-hero-copy .practice-lead {
+  color: #3c2b27;
+}
+body[data-page="international-legal"] .practice-layout-4 .practice-hero-copy .breadcrumb,
+body[data-page="international-legal"] .practice-layout-4 .practice-hero-copy .breadcrumb a,
+body[data-page="international-legal"] .practice-layout-4 .practice-hero-copy .practice-summary {
+  color: #51413c;
+}
+body[data-page="international-legal"] .practice-layout-4 .practice-hero-copy .eyebrow {
+  color: #815c2c;
+}
+body[data-page="international-legal"] .practice-layout-4 .practice-secondary-link {
+  color: #3c2b27;
+  border-color: #a78343;
+}
+body[data-page="international-legal"] .practice-layout-4 .practice-hero-actions .button-primary {
+  background: #f8e9ca; border-color: #e0cba2; color: #3c2b27;
+}
+body[data-page="international-legal"] .practice-layout-4 .practice-hero-actions .button-primary:hover {
+  background: #ead5b1; border-color: #a78343;
+}
+body[data-page="international-legal"] .practice-layout-4 .practice-visual {
+  background: #f6eee8; border-radius: 16px; box-shadow: 0 12px 30px #543a2414;
+  border: 1px solid #d9c6b5;
+}
+body[data-page="international-legal"] .practice-layout-4 .practice-visual img {
+  object-fit: cover; object-position: center;
+}
+@media (max-width: 720px) {
+  body[data-page="international-legal"] .practice-layout-4 .practice-visual {
+    border-radius: 12px; box-shadow: 0 7px 18px #543a2410;
+  }
+}
