@@ -249,3 +249,74 @@ h1, h2, h3 { font-weight: 700; }
 @media (max-width: 340px) {
   .practice-situation-grid, [data-page="P00"] #foreign-legal-services .practice-situation-grid { grid-template-columns: minmax(0,1fr); }
 }
+
+/* HLA sitewide corner system — 2026-12-02
+ * Shared by zh-Hant, en and ja. Radius only: preserve layout, brand colors,
+ * full-bleed sections, logos, text links, circular icons and existing pills.
+ * Explicit component selectors override legacy zero-radius/page-level rules.
+ */
+:root {
+  --hla-radius-control: 12px;
+  --hla-radius-card: 18px;
+  --hla-radius-media: 16px;
+  --hla-radius-small: 8px;
+}
+body :is(.button, .header-cta, .method-tab, .example-tabs button,
+  .stage-tabs button, .hla-consent button, .hla-booking-captcha-refresh,
+  .hla-booking-captcha-code, .locale-page-nav a, .insights-pagination-plus a,
+  .insights-pagination-plus span, .tag-row a, .official-tags a) {
+  border-radius: var(--hla-radius-control) !important;
+}
+body :is(.form-step input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
+  .form-step select, .form-step textarea, .team-tools input,
+  .insight-search input, .inline-search input, .category-tools select,
+  .locale-list-search input, .inline-search button, .insight-search button,
+  .large-search) {
+  border-radius: var(--hla-radius-control) !important;
+}
+/* Preserve the rounded capsule geometry of search/filter chips. */
+body :is(.filter-chips button, .insights-topic-links a, .hla-language-trigger) {
+  border-radius: 999px;
+}
+body :is(.card, .practice-card, .person-card, .article-card,
+  .feature-links > a, .practice-situation-grid > a, .international-service-card,
+  .values-grid > div, .official-values article, .official-prose-grid article,
+  .reason-grid article, .practice-signature article, .seo-service-brief-grid > *,
+  .locale-point, .locale-step, .locale-list-article, .locale-search-result,
+  .locale-lawyer, .locale-full-brief, .related-pro-link, .search-results > a,
+  .form-card, .hla-booking-dialog-card, .office-map, .featured-person,
+  .steps, .step, .entry-roadmap li, .practice-services, .practice-next,
+  .manifesto-quote, .key-takeaways, .article-callout, .article-related-practice,
+  .article-information-note, .method-panel, .stage-detail, .privacy-mini,
+  .practice-alert, .seo-category-guide, .global-framework-intro,
+  .locale-legal-note, .locale-translation-note, .intake-summary, .contact-note,
+  .state-next, .lawai-flow-detail, .lawai-compare blockquote,
+  .lawai-document-map > div, .lawai-document-map li, .engagement-media,
+  .line-popover, .collab-path) {
+  border-radius: var(--hla-radius-card) !important;
+}
+body :is(.practice-visual, .about-hero figure, .contact-grid figure,
+  .lawai-masthead figure, .public-engagement figure, .article-cover,
+  .locale-article-cover, .editorial-image, .integration-final-image-link,
+  .practice-card-media, .article-card-media, .portrait, .portrait-large) {
+  border-radius: var(--hla-radius-media) !important;
+}
+/* Round the actual image as well as its wrapper without clipping captions,
+ * keyboard outlines or interactive panels. Keep original circular portraits. */
+body :is(.practice-visual, .about-hero figure, .contact-grid figure,
+  .lawai-masthead figure, .public-engagement figure, .article-cover,
+  .locale-article-cover, .editorial-image, .integration-final-image-link,
+  .practice-card-media, .article-card-media, .portrait, .portrait-large) > img {
+  border-radius: inherit !important;
+}
+body :is(.practice-visual figcaption, .article-cover figcaption,
+  .about-hero figcaption, .contact-grid figcaption, .lawai-masthead figcaption,
+  .article-card-media small, .editorial-image small) {
+  border-radius: var(--hla-radius-small);
+}
+body .office-map-canvas, body .office-map iframe {
+  border-radius: var(--hla-radius-media);
+}
+@media (max-width: 720px) {
+  :root { --hla-radius-control: 12px; --hla-radius-card: 16px; --hla-radius-media: 14px; }
+}
