@@ -272,3 +272,10 @@ body :is(.practice-situation-grid > a, a.related-pro-link,
   a.locale-list-article, a.locale-point, a.card):not(:has(img, picture, video, figure, .portrait, .article-card-media, .practice-card-media)) {
   border-radius: var(--hla-radius-text-link-card) !important;
 }
+
+/* HLA international service CTA spacing — 2026-12-03.
+ * Keep the related text-link underline clear of the following button.
+ * Shared by all three locales; no change to other buttons or image geometry. */
+body[data-page="international-legal"] .practice-section > .practice-situation-grid + p + .button {
+  margin-block-start: 16px;
+}
