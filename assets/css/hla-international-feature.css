@@ -1,0 +1,62 @@
+/* Homepage international services. Shared imagery has no service titles;
+   translated HTML remains visible, searchable and accessible. */
+[data-page="P00"] #foreign-legal-services.international-feature {
+  position:relative; isolation:isolate; padding-block:clamp(42px,5vw,78px);
+}
+.international-feature::before {
+  content:""; position:absolute; z-index:-1; inset:0 -12px;
+  background:radial-gradient(ellipse at 90% 12%,#d8bc8b25 0%,transparent 41%),radial-gradient(ellipse at 0% 95%,#e6d2ad30,transparent 55%);
+  pointer-events:none;
+}
+.international-feature .practice-section-heading {max-width:100%;margin-bottom:12px}
+.international-feature .practice-section-heading .eyebrow {color:#88632f;letter-spacing:.14em;margin-bottom:14px}
+.international-feature .practice-section-heading h2 {color:#5b1012;line-height:1.42}
+.international-section-ornament {display:flex;align-items:center;gap:14px;max-width:480px;margin:17px auto 25px;color:#a67d40}
+.international-section-ornament::before,.international-section-ornament::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ba9459)}
+.international-section-ornament::after {transform:rotate(180deg)}
+.international-service-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.2vw,28px)}
+.international-service-card {
+  position:relative; isolation:isolate; display:flex; flex-direction:column; min-width:0;
+  min-height:330px; overflow:hidden; padding:clamp(18px,3vw,36px) clamp(16px,2.6vw,32px) 160px;
+  background:linear-gradient(145deg,#fffbf5,#f3e8d7);
+  border:1px solid #b38b50; border-radius:20px;
+  box-shadow:0 12px 28px #5e321c18,0 1px 2px #7c4c2420;
+  color:#5b1012; transition:transform .2s,box-shadow .2s;
+}
+.international-police {--international-photo:url("../images/home-foreign-police-photo.webp");--international-position:25% center}
+.international-deportation {--international-photo:url("../images/home-foreign-deportation-photo.webp");--international-position:26% center}
+.international-service-card::before {
+  content:"";position:absolute;z-index:-1;inset:auto 0 0;height:54%;
+  background-image:linear-gradient(180deg,#f8efe2 0%,#f8efe2dd 8%,#f8efe244 25%,transparent 48%),var(--international-photo);
+  background-size:100% 100%,cover;background-position:center,var(--international-position);background-repeat:no-repeat;
+}
+.international-service-card::after {
+  content:"";position:absolute;z-index:-1;bottom:-1px;right:-1px;width:84%;height:25%;
+  border-radius:100% 0 0 0 / 100% 0 0 0;border-top:1.5px solid #e6ca8c;
+  background:linear-gradient(135deg,#862328,#4d0c14 85%);
+  pointer-events:none;
+}
+.international-card-copy {position:relative;z-index:1;min-width:0}
+.international-card-number {display:block;font:italic 500 clamp(1.45rem,3vw,2.3rem)/1.1 Georgia,serif;color:#a17a3d;margin-bottom:15px;font-variant-numeric:lining-nums}
+.international-card-copy h3 {font-family:var(--sans);font-size:clamp(1.15rem,2vw,1.7rem);font-weight:700;line-height:1.45;color:#5b1012;overflow-wrap:anywhere;word-break:normal}
+.international-card-copy p {font-family:var(--sans);font-size:clamp(.94rem,1.4vw,1.18rem);font-weight:500;line-height:1.55;color:#6c3c36;margin-top:7px;overflow-wrap:anywhere;word-break:normal}
+.international-card-arrow {position:absolute;right:18px;bottom:18px;z-index:2;display:grid;place-items:center;border:1px solid #e5c78b;border-radius:50%;width:43px;height:43px;color:#f1d49a;font-size:1.4rem;line-height:1;background:#5b101233}
+.international-service-card:focus-visible {outline:3px solid #8b632e;outline-offset:4px}
+@media (hover:hover) {.international-service-card:hover {transform:translateY(-3px);box-shadow:0 16px 32px #5e321c26}}
+@media (max-width:720px) {
+  .international-feature .practice-section-heading .eyebrow {font-size:.7rem;letter-spacing:.115em}
+  .international-section-ornament {margin:12px auto 19px;max-width:230px;gap:9px}
+  .international-service-grid {gap:10px}
+  .international-service-card {border-radius:14px;padding:15px 12px 123px;min-height:264px}
+  .international-card-number {font-size:1.55rem;margin-bottom:10px}
+  .international-card-copy h3 {font-size:1rem;line-height:1.45}
+  .international-card-copy p {font-size:.88rem;line-height:1.5;margin-top:6px}
+  .international-service-card::before {height:45%}
+  .international-service-card::after {height:22%;width:83%}
+  .international-card-arrow {width:34px;height:34px;right:10px;bottom:11px;font-size:1.14rem}
+}
+@media (max-width:340px) {
+  .international-service-grid {grid-template-columns:minmax(0,1fr)}
+  .international-service-card {min-height:240px}
+}
+@media (prefers-reduced-motion:reduce) {.international-service-card {transition:none}}
