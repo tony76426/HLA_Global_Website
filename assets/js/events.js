@@ -14,6 +14,7 @@
   const formal = new URL(config.baseUrl || 'https://www.hlaglobal.com.tw/');
   const pagePath = new URL(canonical || location.href).pathname;
   const pageLocation = formal.origin + pagePath;
+  const siteLanguage = pagePath.startsWith('/en/') ? 'en' : pagePath.startsWith('/ja/') ? 'ja' : 'zh-Hant-TW';
   const id = analytics.measurementId || '';
   const enabled = analytics.enabled === true && /^G-[A-Z0-9]+$/.test(id) && location.origin === formal.origin;
   // GA4's remotely configured enhanced measurement can read the actual query string,
@@ -25,10 +26,11 @@
   const permitted = new Set(['click_line','click_phone','click_email','click_consult','start_form',
     'submit_form','generate_lead','download_intake_summary','view_lawyer','view_practice',
     'site_search','article_to_service','article_to_lawyer','view_article','select_article_category','click_directions']);
-  const practiceFiles = new Set(['corporate.html','disputes.html','cross-border.html','real-estate.html',
+  const internationalPracticeFiles = new Set(["police-questioning-lawyer.html","deportation-lawyer.html","foreigner-arrested.html","prosecutor-questioning.html","criminal-detention-bail.html","criminal-defense-foreigners.html","deportation-appeal.html","immigration-detention.html","visa-overstay.html","residence-cancellation.html","criminal-exit-restrictions.html","police-summons-interpreter.html"]);
+  const practiceFiles = new Set([...internationalPracticeFiles,'corporate.html','disputes.html','cross-border.html','real-estate.html',
     'criminal.html','family-wealth.html','employment.html','ip-technology.html']);
   const lawyerFiles = new Set(['li-hsin-ting.html','liu-tien-hsi.html','cheng-tien-hao.html']);
-  const targetFiles = new Set([...practiceFiles,...lawyerFiles,'consultation.html']);
+  const targetFiles = new Set([...practiceFiles,...lawyerFiles,'consultation.html'].flatMap(file => ['/'+file,'/en/'+file,'/ja/'+file]));
   const pageFile = pagePath.split('/').pop() || 'index.html';
   let consent = false, booted = false;
   const once = new Set();
@@ -51,18 +53,18 @@
   }
   function clean(name, data) {
     // Explicit allowlist: no arbitrary strings, email, phone, query, title or user input.
-    const result = {page_path: pagePath};
+    const result = {page_path: pagePath, site_language: siteLanguage};
     if (['direct','qr','navigation','summary','api','transit','walking','driving'].includes(data.mode)) result.interaction_mode = data.mode;
     if (['header','footer','floating','article','main'].includes(data.position)) result.link_position = data.position;
     if (['全部','專業領域','律師','文章','其他'].includes(data.search_category)) result.search_category = data.search_category;
     if (publicCategories.has(data.article_category)) result.article_category = data.article_category === '智慧財產與科技' ? '科技智財' : data.article_category;
     if (Number.isInteger(data.result_count)) result.result_count = Math.max(0,Math.min(1000,data.result_count));
-    if (typeof data.target_path === 'string' && targetFiles.has(data.target_path.slice(1)) && data.target_path.startsWith('/')) result.target_path = data.target_path;
+    if (typeof data.target_path === 'string' && targetFiles.has(data.target_path)) result.target_path = data.target_path;
     return result;
   }
   function google(name, params, complete) {
     if (!canCollect || !consent || !booted || !window.gtag) { complete?.(); return; }
-    window.gtag('event',name,{...params,page_location:pageLocation,page_referrer:safeReferrer(),
+    window.gtag('event',name,{...params,page_location:pageLocation,page_referrer:safeReferrer(),site_language:siteLanguage,
       ...(typeof complete === 'function' ? {event_callback:complete,event_timeout:800} : {}),
       ...(analytics.debug === true ? {debug_mode:true} : {})});
   }
@@ -112,7 +114,7 @@
     if (document.body.dataset.page === 'P19') track('view_article',{},'page');
     // Completion-page delivery avoids losing confirmed conversions during a fast redirect.
     // The pending entries are consumed once, and only the API-confirmed 'sent' state permits a lead.
-    for (const item of arrivalEvents) google(item.name,{page_path:pagePath,interaction_mode:item.mode,source_page:'/consultation.html'});
+    for (const item of arrivalEvents) google(item.name,{page_path:pagePath,interaction_mode:item.mode,source_page:(siteLanguage==='en'?'/en/':siteLanguage==='ja'?'/ja/':'/')+'consultation.html'});
     arrivalEvents=[];
   }
   function consentPanel() {
@@ -188,11 +190,11 @@
       if (!qr || link.getAttribute('aria-expanded')==='true') track('click_line',{position,mode:qr?'qr':'direct'});
     } else {
       let target;try {target=new URL(link.href).pathname;} catch {return;}
-      if (target.endsWith('/consultation.html')) track('click_consult',{position,target_path:'/consultation.html'});
+      if (target.endsWith('/consultation.html')) track('click_consult',{position,target_path:target});
       if (document.body.dataset.page==='P19') {
         const file=target.split('/').pop();
-        if(practiceFiles.has(file))track('article_to_service',{position:'article',target_path:'/'+file});
-        if(lawyerFiles.has(file))track('article_to_lawyer',{position:'article',target_path:'/'+file});
+        if(practiceFiles.has(file))track('article_to_service',{position:'article',target_path:target});
+        if(lawyerFiles.has(file))track('article_to_lawyer',{position:'article',target_path:target});
       }
     }
   });
