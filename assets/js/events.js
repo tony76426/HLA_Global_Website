@@ -13,15 +13,33 @@
   const canonical = document.querySelector('link[rel="canonical"]')?.href;
   const formal = new URL(config.baseUrl || 'https://www.hlaglobal.com.tw/');
   const pagePath = new URL(canonical || location.href).pathname;
-  const pageLocation = formal.origin + pagePath;
   const siteLanguage = pagePath.startsWith('/en/') ? 'en' : pagePath.startsWith('/ja/') ? 'ja' : 'zh-Hant-TW';
   const id = analytics.measurementId || '';
   const enabled = analytics.enabled === true && /^G-[A-Z0-9]+$/.test(id) && location.origin === formal.origin;
   // GA4's remotely configured enhanced measurement can read the actual query string,
-  // even when page_location is sanitized. Only fixed public category URLs are allowed.
+  // even when page_location is sanitized. Reject unknown parameters and unapproved marketing values.
   const publicCategories = new Set(['全部','家事與財富','不動產','刑事程序','企業與投資','民商爭議','跨境','勞動','科技智財','智慧財產與科技']);
   const query = new URLSearchParams(location.search);
-  const safeQuery = !location.search || ([...query].length === 1 && query.has('category') && publicCategories.has(query.get('category')));
+  // Only fixed public marketing identifiers are accepted, never arbitrary terms or form input.
+  const approvedMarketing = {
+    utm_source: new Set(['google','bing','facebook','instagram','line','newsletter','linkedin','youtube']),
+    utm_medium: new Set(['cpc','ppc','paid_search','paid_social','organic','social','email','referral','display']),
+    utm_campaign: new Set(['hla','hla_global','hla_brand','hla_search','hla_international','hla_en','hla_ja'])
+  };
+  const clickKeys = new Set(['gclid','gbraid','wbraid']);
+  const marketingQuery = new URLSearchParams();
+  const seenQuery = new Set();
+  const safeQuery = [...query].every(([key,value]) => {
+    if (seenQuery.has(key)) return false;
+    seenQuery.add(key);
+    if (key === 'category') return publicCategories.has(value);
+    if (clickKeys.has(key)) return /^[A-Za-z0-9_-]{20,200}$/.test(value) && /[A-Za-z]/.test(value);
+    if (!Object.prototype.hasOwnProperty.call(approvedMarketing,key) || !approvedMarketing[key].has(value)) return false;
+    marketingQuery.set(key,value);
+    return true;
+  });
+  // Ad consent remains denied. Do not forward click IDs explicitly or store them ourselves.
+  const pageLocation = formal.origin + pagePath + (safeQuery && marketingQuery.toString() ? '?' + marketingQuery.toString() : '');
   const canCollect = enabled && safeQuery;
   const permitted = new Set(['click_line','click_phone','click_email','click_consult','start_form',
     'submit_form','generate_lead','download_intake_summary','view_lawyer','view_practice',
@@ -53,7 +71,7 @@
   }
   function clean(name, data) {
     // Explicit allowlist: no arbitrary strings, email, phone, query, title or user input.
-    const result = {page_path: pagePath, site_language: siteLanguage};
+    const result = {page_path: pagePath, site_language: siteLanguage, site_brand: 'hla_global'};
     if (['direct','qr','navigation','summary','api','transit','walking','driving'].includes(data.mode)) result.interaction_mode = data.mode;
     if (['header','footer','floating','article','main'].includes(data.position)) result.link_position = data.position;
     if (['全部','專業領域','律師','文章','其他'].includes(data.search_category)) result.search_category = data.search_category;
@@ -98,6 +116,7 @@
     window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
     window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('set','ads_data_redaction',true);
     window.gtag('js',new Date());
     window.gtag('set',{page_location:pageLocation,page_referrer:safeReferrer(),
       allow_google_signals:false,allow_ad_personalization_signals:false});
@@ -180,11 +199,11 @@
     const position=link.closest('.line-widget')?'floating':link.closest('header')?'header':link.closest('footer')?'footer':document.body.dataset.page==='P19'?'article':'main';
     if (href.startsWith('tel:')) track('click_phone',{position});
     else if (href.startsWith('mailto:')) track('click_email',{position});
-    else if (/^https:\/\/www\.google\.com\/maps\//.test(href)) {
+    else if (/^https:\/\/(?:maps\.app\.goo\.gl\/|maps\.google\.com\/|(?:www\.)?google\.com\/maps(?:\/|\?|$))/i.test(href)) {
       const mode = new URL(href).searchParams.get('travelmode');
       track('click_directions',{position,mode:['transit','walking','driving'].includes(mode) ? mode : 'navigation'});
     }
-    else if (/^https:\/\/(lin\.ee|line\.me)\//.test(href)) {
+    else if (/^https:\/\/(?:lin\.ee|line\.me|page\.line\.me|line\.naver\.jp)\//i.test(href)) {
       const qr=link.classList.contains('line-float-btn') && !matchMedia('(max-width:900px)').matches;
       // Clicking again to close the QR is not a second consultation click.
       if (!qr || link.getAttribute('aria-expanded')==='true') track('click_line',{position,mode:qr?'qr':'direct'});
