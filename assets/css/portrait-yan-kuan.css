@@ -1,0 +1,26 @@
+/* HLA Global — Yan Kuan portrait framing, 2026-12-21.
+   Original 1536 x 2048 asset remains unchanged. Clip only inside existing portrait frame. */
+.people-grid .portrait[data-photo="P30"] img {
+  object-fit: cover;
+  object-position: 56% 12%;
+  transform: scale(1.43);
+  transform-origin: 65% 25%;
+}
+.profile-grid .portrait-large[data-photo="P30"] img {
+  object-fit: cover;
+  object-position: 56% 10%;
+  transform: scale(1.30);
+  transform-origin: 65% 24%;
+}
+@media (max-width: 720px) {
+  .people-grid .portrait[data-photo="P30"] img {
+    object-position: 56% 12%;
+    transform: scale(1.28);
+    transform-origin: 65% 23%;
+  }
+  .profile-grid .portrait-large[data-photo="P30"] img {
+    object-position: 56% 8%;
+    transform: scale(1.30);
+    transform-origin: 65% 22%;
+  }
+}
