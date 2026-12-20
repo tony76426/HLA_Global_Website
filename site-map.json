@@ -439,5 +439,26 @@
     "name": "完成狀態",
     "url": "https://www.hlaglobal.com.tw/thank-you.html",
     "index": false
+  },
+  {
+    "code": "P19",
+    "file": "article-franchise-due-diligence.html",
+    "name": "加盟創業簽約前：從資訊揭露到投資風險的法律盡職調查",
+    "url": "https://www.hlaglobal.com.tw/article-franchise-due-diligence.html",
+    "index": true
+  },
+  {
+    "code": "P19",
+    "file": "article-franchise-contract-negotiation.html",
+    "name": "加盟合約怎麼談？從現金流、商圈到違約金的契約設計",
+    "url": "https://www.hlaglobal.com.tw/article-franchise-contract-negotiation.html",
+    "index": true
+  },
+  {
+    "code": "P19",
+    "file": "article-franchise-exit-noncompete.html",
+    "name": "加盟退場後還能自行開店嗎？競業禁止、商標與解約的三層攻防",
+    "url": "https://www.hlaglobal.com.tw/article-franchise-exit-noncompete.html",
+    "index": true
   }
 ]
