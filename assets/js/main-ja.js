@@ -2,6 +2,7 @@
   'use strict';
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  $('a[href]').forEach(a => { if (/(?:^|\/)people\.html(?:[?#]|$)/.test(a.getAttribute('href') || '')) { const n = a.querySelector('.nav-caption') || a; const labels = {"弁護士紹介":"法務チーム","弁護士チーム":"法務チーム"}; const t = n.textContent.trim(); if (Object.prototype.hasOwnProperty.call(labels,t)) n.textContent = labels[t]; } });
   const page = document.body.dataset.page;
   const config = window.HLA_CONFIG || {};
   const lineWidget = $('.line-widget');
@@ -252,7 +253,7 @@
   if (peopleSearch) peopleSearch.addEventListener('input', () => {
     let count = 0;
     $$('.person-card').forEach(c => { const show = (c.dataset.person+' '+c.textContent).toLocaleLowerCase().includes(peopleSearch.value.trim().toLocaleLowerCase()); c.hidden = !show; count += show ? 1 : 0; });
-    $('#people-count').textContent = `${count}名の弁護士`;
+    $('#people-count').textContent = `チームメンバー${count}名`;
   });
 
   const insightFilter = $('[data-filter="insights"]');
