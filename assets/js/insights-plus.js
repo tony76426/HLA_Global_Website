@@ -46,7 +46,7 @@
     media.append(img);
     const copy = node('div', 'article-card-copy');
     copy.append(node('span', '', article.category), node('h3', '', article.title), node('p', '', article.lead),
-      node('div', 'insight-card-byline', article.author + ' 律師 · 法律觀點'), node('strong', '', '閱讀完整文章 ↗'));
+      node('div', 'insight-card-byline', article.author + (article.editorial ? ' · 法律觀點' : ' 律師 · 法律觀點')), node('strong', '', '閱讀完整文章 ↗'));
     link.append(media, copy);
     return link;
   };
