@@ -394,7 +394,7 @@
   {
     "code": "P13",
     "file": "people.html",
-    "name": "律師團隊",
+    "name": "法律團隊",
     "url": "https://www.hlaglobal.com.tw/people.html",
     "index": true
   },
@@ -459,6 +459,13 @@
     "file": "article-franchise-exit-noncompete.html",
     "name": "加盟退場後還能自行開店嗎？競業禁止、商標與解約的三層攻防",
     "url": "https://www.hlaglobal.com.tw/article-franchise-exit-noncompete.html",
+    "index": true
+  },
+  {
+    "code": "P30",
+    "file": "yan-kuan.html",
+    "name": "嚴寬 法務主任",
+    "url": "https://www.hlaglobal.com.tw/yan-kuan.html",
     "index": true
   }
 ]
