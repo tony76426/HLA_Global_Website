@@ -2,7 +2,7 @@
   'use strict';
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  $('a[href]').forEach(a => { if (/(?:^|\/)people\.html(?:[?#]|$)/.test(a.getAttribute('href') || '')) { const n = a.querySelector('.nav-caption') || a; const labels = {"弁護士紹介":"法務チーム","弁護士チーム":"法務チーム"}; const t = n.textContent.trim(); if (Object.prototype.hasOwnProperty.call(labels,t)) n.textContent = labels[t]; } });
+  $$('a[href]').forEach(a => { if (/(?:^|\/)people\.html(?:[?#]|$)/.test(a.getAttribute('href') || '')) { const n = a.querySelector('.nav-caption') || a; const labels = {"弁護士紹介":"法務チーム","弁護士チーム":"法務チーム"}; const t = n.textContent.trim(); if (Object.prototype.hasOwnProperty.call(labels,t)) n.textContent = labels[t]; } });
   const page = document.body.dataset.page;
   const config = window.HLA_CONFIG || {};
   const lineWidget = $('.line-widget');
