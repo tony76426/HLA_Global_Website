@@ -1,0 +1,85 @@
+name: Validate site navigation and internal links
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  site-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check JavaScript syntax
+        run: |
+          for f in assets/js/*.js; do node --check "$f" || exit 1; done
+      - name: Check all HTML navigation and local resources
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit, unquote
+          from collections import Counter
+          import re
+          root = Path.cwd()
+          base = "https://www.hlaglobal.com.tw/"
+          hosts = {"www.hlaglobal.com.tw", "hlaglobal.com.tw"}
+          pages = sorted(p for p in root.rglob("*.html") if ".git" not in p.parts)
+          errors = []
+          links = 0
+          counts = Counter()
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.tags = []
+              def handle_starttag(self, tag, attrs):
+                  self.tags.append((tag, dict(attrs)))
+          for p in pages:
+              rel = p.relative_to(root).as_posix()
+              lang = rel.split("/")[0] if rel.startswith(("en/", "ja/")) else "zh"
+              counts[lang] += 1
+              parser = Page()
+              parser.feed(p.read_text(encoding="utf-8"))
+              tags = parser.tags
+              def has_class(a, name):
+                  return name in (a.get("class") or "").split()
+              for cls, ident in [("menu-toggle", "mobile-nav"), ("hla-language-trigger", "hla-language-panel")]:
+                  buttons = [a for t,a in tags if t == "button" and has_class(a, cls)]
+                  panels = [a for t,a in tags if a.get("id") == ident]
+                  if len(buttons) != 1 or len(panels) != 1 or buttons[0].get("aria-controls") != ident:
+                      errors.append(f"{rel}: incorrect {cls}/{ident} markup")
+              expected = "main.js" if lang == "zh" else f"main-{lang}.js"
+              scripts = [urlsplit(a.get("src") or "").path.rsplit("/",1)[-1] for t,a in tags if t == "script"]
+              if scripts.count(expected) != 1:
+                  errors.append(f"{rel}: expected exactly one {expected}")
+              if not any((a.get("href") or "").startswith("tel:") for t,a in tags):
+                  errors.append(f"{rel}: missing telephone link")
+              if not any((a.get("href") or "").startswith("https://lin.ee/") for t,a in tags):
+                  errors.append(f"{rel}: missing LINE link")
+              for tag,a in tags:
+                  refs = [a.get(k) for k in ("href","src","poster") if a.get(k)]
+                  if a.get("srcset"):
+                      refs += [x.strip().split()[0] for x in a["srcset"].split(",") if x.strip()]
+                  for value in refs:
+                      if value.startswith(("#","data:","mailto:","tel:","javascript:")):
+                          continue
+                      u = urlsplit(urljoin(base+rel, value))
+                      if u.scheme not in ("http","https") or u.hostname not in hosts:
+                          continue
+                      target = root / unquote(u.path.lstrip("/"))
+                      if u.path.endswith("/") or target.is_dir():
+                          target /= "index.html"
+                      links += 1
+                      if not target.is_file():
+                          errors.append(f"{rel}: missing local target {value}")
+          for filename in ("main.js","main-en.js","main-ja.js"):
+              src = (root/"assets/js"/filename).read_text(encoding="utf-8")
+              if re.search(r"(?<!\$)\$\([^\n]*?\)\.forEach\(", src):
+                  errors.append(f"{filename}: single-element selector used with forEach")
+          print(f"Checked {len(pages)} HTML pages ({dict(counts)}), {links} local resource/link references; {len(errors)} issues.")
+          for err in sorted(set(errors)):
+              print("ERROR:",err)
+          raise SystemExit(bool(errors))
+          PY
