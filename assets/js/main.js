@@ -2,7 +2,7 @@
   'use strict';
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  $('a[href]').forEach(a => { if (/(?:^|\/)people\.html(?:[?#]|$)/.test(a.getAttribute('href') || '')) { const n = a.querySelector('.nav-caption') || a; if (n.textContent.trim() === '律師團隊') n.textContent = '法律團隊'; } });
+  $$('a[href]').forEach(a => { if (/(?:^|\/)people\.html(?:[?#]|$)/.test(a.getAttribute('href') || '')) { const n = a.querySelector('.nav-caption') || a; if (n.textContent.trim() === '律師團隊') n.textContent = '法律團隊'; } });
   const page = document.body.dataset.page;
   const config = window.HLA_CONFIG || {};
   const lineWidget = $('.line-widget');
