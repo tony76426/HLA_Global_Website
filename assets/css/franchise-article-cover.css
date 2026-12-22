@@ -1,0 +1,17 @@
+/* Franchise article covers: preserve the native 1200×675 artwork without crop or enlargement. */
+.article-intro .article-cover.franchise-cover {
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: auto;
+  height: auto;
+  background: transparent;
+}
+.article-intro .article-cover.franchise-cover img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+}
