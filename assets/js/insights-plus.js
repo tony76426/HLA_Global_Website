@@ -46,7 +46,7 @@
     media.append(img);
     const copy = node('div', 'article-card-copy');
     copy.append(node('span', '', article.category), node('h3', '', article.title), node('p', '', article.lead),
-      node('div', 'insight-card-byline', article.author + (article.editorial ? ' · 法律觀點' : ' 律師 · 法律觀點')), node('strong', '', '閱讀完整文章 ↗'));
+      node('div', 'insight-card-byline', article.author + (article.editorial ? ' · 實務觀點' : ' 律師 · 實務觀點')), node('strong', '', '閱讀完整文章 ↗'));
     link.append(media, copy);
     return link;
   };
@@ -77,7 +77,7 @@
     // pages keep distinct HTML URLs, canonicals and static links for crawling.
     const selected = articles.filter(article => article.category === category);
     list.replaceChildren(...selected.map(card));
-    heading.textContent = category + '法律觀點';
+    heading.textContent = category + '實務觀點';
     summary.textContent = '共 ' + selected.length + ' 篇 · 已顯示此分類全部文章';
     if (nav) nav.hidden = true;
     if (guide) {
