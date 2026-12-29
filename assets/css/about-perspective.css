@@ -1,0 +1,95 @@
+/* About HLA — reference-matched perspective panel. Scoped to this section only. */
+#position.hla-perspective {
+  position:relative; isolation:isolate; overflow:hidden;
+  padding:clamp(22px,2vw,34px) 0 clamp(36px,4.2vw,66px);
+  background:linear-gradient(175deg,#f2e9dc 0%,#faf5ed 45%,#f8f3eb 100%);
+  border-top:1px solid #e9e0d4;
+  color:#521518;
+}
+#position.hla-perspective::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(0deg,#faf6ef 1%,transparent 17%),
+    linear-gradient(145deg,transparent 60%,#99836b18 65%,transparent 71%,#92795f16 75%,transparent 81%),
+    linear-gradient(90deg,transparent 72%,#9c876d13 73%,transparent 76%,transparent 89%,#aa967f20 91%,transparent 94%),
+    radial-gradient(ellipse at 97% 0%,#ae987e33,transparent 42%);
+}
+#position.hla-perspective::after {
+  content:"";position:absolute;inset:0 0 auto;height:clamp(4px,.9vw,13px);z-index:-1;
+  background:linear-gradient(90deg,transparent 28%,#c1ae9330 70%,#fdfaf4a0 71%,#ae987e50 75%,#fdfaf4aa 76%,#b49f8540 82%,#fffaf3b0 83%,#c3ae9340 100%);
+  border-bottom:1px solid #fff9;
+}
+#position.hla-perspective > .wrap {
+  width:min(calc(100% - 10.8%),1280px);position:relative;
+}
+#position .hla-perspective-kicker {
+  display:flex;align-items:center;gap:clamp(12px,1.8vw,25px);
+  color:#886632;font:italic 700 clamp(17px,2.25vw,30px)/1.25 Georgia,"Times New Roman",serif;
+  letter-spacing:.05em;text-transform:none;margin:0 0 clamp(10px,1.2vw,18px);
+}
+#position .hla-perspective-kicker::after {
+  content:"";width:clamp(95px,18.5vw,260px);height:1px;
+  background:linear-gradient(90deg,#ad9676,transparent);
+}
+#position .hla-perspective-title {
+  color:#521518;font-family:var(--serif);font-weight:700;
+  font-size:clamp(28px,3.65vw,48px);line-height:1.2;letter-spacing:.015em;
+  margin:0 0 clamp(22px,2.8vw,39px);max-width:none;
+}
+#position .hla-perspective-grid {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+}
+#position .hla-perspective-card {
+  position:relative;min-width:0;padding:0 clamp(15px,2.9vw,40px);
+}
+#position .hla-perspective-card:first-child {padding-left:0}
+#position .hla-perspective-card:last-child {padding-right:0}
+#position .hla-perspective-card + .hla-perspective-card::before {
+  content:"";position:absolute;left:0;top:6px;bottom:-5px;width:1px;
+  background:linear-gradient(180deg,transparent,#c9bba35c 12%,#c9bba36b 88%,transparent);
+}
+#position .hla-perspective-icon {
+  display:block;width:clamp(38px,5.2vw,66px);height:clamp(38px,5.2vw,66px);
+  color:#70262d;margin:0 0 clamp(12px,1.5vw,21px);
+  fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;
+}
+#position .hla-perspective-card h3 {
+  font-family:var(--serif);font-weight:700;color:#521518;
+  font-size:clamp(19px,2.35vw,31px);line-height:1.25;letter-spacing:0;
+  margin:0 0 clamp(10px,1.5vw,20px);
+}
+#position .hla-perspective-card p {
+  font-family:var(--serif);color:#51463c;font-weight:400;
+  font-size:clamp(15px,1.48vw,20px);line-height:1.5;letter-spacing:.025em;margin:0;
+}
+@media(min-width:901px) and (max-width:1150px) {
+  #position .hla-perspective-card {padding-inline:18px}
+  #position .hla-perspective-card h3 {font-size:clamp(19px,2.05vw,24px)}
+}
+@media(max-width:900px) {
+  #position.hla-perspective {padding:30px 0 38px}
+  #position.hla-perspective > .wrap {width:calc(100% - 48px)}
+  #position .hla-perspective-grid {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+  #position .hla-perspective-card {padding:0 20px}
+  #position .hla-perspective-card:nth-child(odd) {padding-left:0}
+  #position .hla-perspective-card:nth-child(even) {padding-right:0}
+  #position .hla-perspective-card:nth-child(3)::before {display:none}
+  #position .hla-perspective-card:nth-child(n+3) {padding-top:22px;border-top:1px solid #d6c9b65c}
+  #position .hla-perspective-card h3 {font-size:21px}
+  #position .hla-perspective-card p {font-size:16px;line-height:1.65}
+}
+@media(max-width:480px) {
+  #position.hla-perspective > .wrap {width:calc(100% - 36px)}
+  #position .hla-perspective-title {font-size:30px;margin-bottom:26px}
+  #position .hla-perspective-kicker {font-size:18px;gap:13px}
+  #position .hla-perspective-card {padding-inline:12px}
+  #position .hla-perspective-card h3 {font-size:18px;margin-bottom:9px}
+  #position .hla-perspective-card p {font-size:15px}
+  #position .hla-perspective-icon {width:42px;height:42px;margin-bottom:12px}
+}
+@media(max-width:340px) {
+  #position .hla-perspective-grid {grid-template-columns:1fr;row-gap:20px}
+  #position .hla-perspective-card {padding:0!important}
+  #position .hla-perspective-card + .hla-perspective-card {border-top:1px solid #d6c9b65c;padding-top:20px!important}
+  #position .hla-perspective-card::before {display:none!important}
+}
