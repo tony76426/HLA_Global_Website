@@ -1,23 +1,24 @@
-/* About HLA — reference-matched perspective panel. Scoped to this section only. */
+/* About HLA — smooth white-to-ivory transition; no artificial edge strip. */
+.about-hero:has(+ #position.hla-perspective) .about-hero-grid {
+  padding-bottom:clamp(22px,2vw,30px);
+}
+
 #position.hla-perspective {
   position:relative; isolation:isolate; overflow:hidden;
   padding:clamp(22px,2vw,34px) 0 clamp(36px,4.2vw,66px);
-  background:linear-gradient(175deg,#f2e9dc 0%,#faf5ed 45%,#f8f3eb 100%);
-  border-top:1px solid #e9e0d4;
+  background:linear-gradient(180deg,#fff 0,#faf6f0 34px,#f8f1e7 86px,#faf5ed 55%,#f8f3eb 100%);
+  border-top:0;
   color:#521518;
 }
 #position.hla-perspective::before {
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 88px);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 88px);
   background:
     linear-gradient(0deg,#faf6ef 1%,transparent 17%),
     linear-gradient(145deg,transparent 60%,#99836b18 65%,transparent 71%,#92795f16 75%,transparent 81%),
     linear-gradient(90deg,transparent 72%,#9c876d13 73%,transparent 76%,transparent 89%,#aa967f20 91%,transparent 94%),
     radial-gradient(ellipse at 97% 0%,#ae987e33,transparent 42%);
-}
-#position.hla-perspective::after {
-  content:"";position:absolute;inset:0 0 auto;height:clamp(4px,.9vw,13px);z-index:-1;
-  background:linear-gradient(90deg,transparent 28%,#c1ae9330 70%,#fdfaf4a0 71%,#ae987e50 75%,#fdfaf4aa 76%,#b49f8540 82%,#fffaf3b0 83%,#c3ae9340 100%);
-  border-bottom:1px solid #fff9;
 }
 #position.hla-perspective > .wrap {
   width:min(calc(100% - 10.8%),1280px);position:relative;
