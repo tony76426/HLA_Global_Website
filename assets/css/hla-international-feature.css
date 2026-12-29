@@ -23,11 +23,11 @@
   box-shadow:0 12px 28px #5e321c18,0 1px 2px #7c4c2420;
   color:#5b1012; transition:transform .2s,box-shadow .2s;
 }
-.international-police {--international-photo:url("../images/home-foreign-police-photo.webp");--international-position:25% center}
-.international-deportation {--international-photo:url("../images/home-foreign-deportation-photo.webp");--international-position:26% center}
+.international-police {--international-photo:url("../images/home-foreign-police-photo.webp");--international-position:52% 24%}
+.international-deportation {--international-photo:url("../images/home-foreign-deportation-photo.webp");--international-position:42% 38%}
 .international-service-card::before {
-  content:"";position:absolute;z-index:-1;inset:auto 0 0;height:54%;
-  background-image:linear-gradient(180deg,#f8efe2 0%,#f8efe2dd 8%,#f8efe244 25%,transparent 48%),var(--international-photo);
+  content:"";position:absolute;z-index:-1;inset:auto 0 0;height:56%;
+  background-image:linear-gradient(180deg,rgba(248,239,226,.88) 0%,rgba(248,239,226,.52) 10%,rgba(248,239,226,.14) 24%,rgba(248,239,226,0) 38%),var(--international-photo);
   background-size:100% 100%,cover;background-position:center,var(--international-position);background-repeat:no-repeat;
 }
 .international-service-card::after {
@@ -51,7 +51,7 @@
   .international-card-number {font-size:1.55rem;margin-bottom:10px}
   .international-card-copy h3 {font-size:1rem;line-height:1.45}
   .international-card-copy p {font-size:.88rem;line-height:1.5;margin-top:6px}
-  .international-service-card::before {height:45%}
+  .international-service-card::before {height:48%}
   .international-service-card::after {height:22%;width:83%}
   .international-card-arrow {width:34px;height:34px;right:10px;bottom:11px;font-size:1.14rem}
 }
