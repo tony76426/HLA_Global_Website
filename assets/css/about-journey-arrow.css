@@ -1,0 +1,55 @@
+/* About HLA: an always-visible directional line, independent of scroll animation. */
+#method .journey-container > .journey-direction {
+  position: absolute;
+  left: calc(10% + 28.8px);
+  right: 18px;
+  top: 99px;
+  bottom: auto;
+  width: auto;
+  height: 3px;
+  background: #a7876d;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+#method .journey-container > .journey-direction::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  bottom: auto;
+  left: auto;
+  width: 15px;
+  height: 17px;
+  border: 0;
+  background: #a7876d;
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 29% 50%);
+  transform: translateY(-50%);
+}
+@media (min-width: 721px) and (max-width: 900px) {
+  #method .journey-container > .journey-direction {
+    left: calc(10% + 16px);
+    right: 15px;
+  }
+}
+@media (max-width: 720px) {
+  #method .journey-container > .journey-direction {
+    left: 47px;
+    right: auto;
+    top: 55px;
+    bottom: 17px;
+    width: 3px;
+    height: auto;
+    transform: translateX(-50%);
+  }
+  #method .journey-container > .journey-direction::after {
+    top: auto;
+    right: auto;
+    bottom: 0;
+    left: 50%;
+    width: 15px;
+    height: 17px;
+    clip-path: polygon(0 0, 50% 100%, 100% 0, 50% 29%);
+    transform: translateX(-50%);
+  }
+}
