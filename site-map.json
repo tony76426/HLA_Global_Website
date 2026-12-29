@@ -14,13 +14,6 @@
     "index": true
   },
   {
-    "code": "P03",
-    "file": "approach.html",
-    "name": "服務方法",
-    "url": "https://www.hlaglobal.com.tw/approach.html",
-    "index": true
-  },
-  {
     "code": "P19",
     "file": "article-ai-rights.html",
     "name": "生成式 AI 作品的素材來源與授權怎麼查",
@@ -396,13 +389,6 @@
     "file": "people.html",
     "name": "法律團隊",
     "url": "https://www.hlaglobal.com.tw/people.html",
-    "index": true
-  },
-  {
-    "code": "P02",
-    "file": "philosophy.html",
-    "name": "品牌理念",
-    "url": "https://www.hlaglobal.com.tw/philosophy.html",
     "index": true
   },
   {

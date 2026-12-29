@@ -1,4 +1,14 @@
 (()=>{'use strict';
+  // Legacy standalone pages have been consolidated into About HLA.
+  document.querySelectorAll('a[href]').forEach(a=>{
+    const href=a.getAttribute('href');
+    if(!href)return;
+    let url;try{url=new URL(href,location.href)}catch{return;}
+    if(url.origin!==location.origin)return;
+    const match=href.match(/^(.*\/)?(philosophy|approach)\.html(?:[?#].*)?$/);
+    if(match)a.setAttribute('href',(match[1]||'')+'about.html#'+(match[2]==='philosophy'?'values':'method'));
+  });
+
   const root=document.querySelector('.hla-language');if(!root)return;
   const button=root.querySelector('.hla-language-trigger'),panel=root.querySelector('.hla-language-panel');
   const close=(focus=false)=>{panel.hidden=true;button.setAttribute('aria-expanded','false');if(focus)button.focus()};
