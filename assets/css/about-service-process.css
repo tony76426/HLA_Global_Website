@@ -1,0 +1,87 @@
+/* About HLA: five-step legal service process. Independent from legacy journey styles. */
+#method.hla-service-process {padding:clamp(25px,3.6vw,52px) 0;background:#fff;}
+#method .hla-process-panel {
+  --node:clamp(66px,6.1vw,82px);
+  --index-line:18px;
+  --node-gap:7px;
+  --connector:#b49570;
+  border:1px solid #fff;
+  border-radius:20px;
+  background:linear-gradient(145deg,#faf8f5 0%,#fcfbf9 58%,#f8f5f0 100%);
+  box-shadow:0 6px 24px #634b3610;
+  padding:clamp(18px,2.2vw,30px) clamp(14px,2.5vw,34px) clamp(20px,2.3vw,32px);
+  position:relative;
+}
+#method .hla-process-header {display:flex;align-items:center;gap:clamp(12px,1.5vw,22px);margin:0 0 13px;}
+#method .hla-process-title {
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  margin:0;padding:6px 20px;border-radius:999px;
+  color:#fff8f3;background:linear-gradient(105deg,#601c23,#803b40);
+  box-shadow:0 3px 8px #68233112;
+  font:700 clamp(18px,1.75vw,24px)/1.35 var(--serif);letter-spacing:.035em;
+}
+#method .hla-process-intro {margin:0;color:#504943;font:400 clamp(14px,1.184vw,16px)/1.6 var(--sans);}
+#method .hla-process-flow {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;padding:0;margin:0;}
+#method .hla-process-step {position:relative;text-align:center;min-width:0;padding:0 8px;}
+#method .hla-process-index {
+  display:block;height:var(--index-line);margin:0 0 var(--node-gap);
+  font:700 14px/var(--index-line) var(--sans);letter-spacing:.075em;color:#977044;
+}
+#method .hla-process-node {
+  box-sizing:border-box;position:relative;z-index:2;display:grid;place-items:center;
+  width:var(--node);height:var(--node);margin:0 auto 11px;border:1px solid #d9c9b3;border-radius:50%;
+  background:linear-gradient(150deg,#fffdf9,#f6eee5);
+  box-shadow:0 3px 9px #97734d16;color:#70232b;
+}
+#method .hla-process-node svg {
+  display:block;width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;overflow:visible;
+}
+#method .hla-process-step:not(:last-child)::before {
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  top:calc(var(--index-line) + var(--node-gap) + var(--node)/2);
+  left:calc(50% + var(--node)/2);width:calc(100% - var(--node));height:1.5px;
+  background:var(--connector);transform:translateY(-50%);
+}
+#method .hla-process-step:not(:last-child)::after {
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  top:calc(var(--index-line) + var(--node-gap) + var(--node)/2);left:100%;
+  width:10px;height:10px;border-top:1.7px solid var(--connector);border-right:1.7px solid var(--connector);
+  transform:translate(-75%,-50%) rotate(45deg);
+}
+#method .hla-process-label {
+  display:table;margin:0 auto 7px;min-width:min(106px,100%);max-width:100%;
+  padding:3px 13px 4px;border-radius:999px;background:linear-gradient(100deg,#eadcc9,#f1e7db);
+  color:#631e24;font:700 clamp(17px,1.65vw,22px)/1.35 var(--serif);letter-spacing:.04em;
+  overflow-wrap:anywhere;
+}
+#method .hla-process-copy {
+  color:#504943;font:400 clamp(14px,1.184vw,16px)/1.55 var(--sans);margin:0;
+  overflow-wrap:anywhere;
+}
+@media(max-width:760px) {
+  #method.hla-service-process {padding:24px 0;}
+  #method .hla-process-panel {--node:60px;padding:18px 18px 20px;border-radius:16px;}
+  #method .hla-process-header {align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:16px;}
+  #method .hla-process-title {font-size:18px;padding:5px 15px;}
+  #method .hla-process-intro {font-size:14px;}
+  #method .hla-process-flow {display:block;}
+  #method .hla-process-step {
+    display:grid;grid-template-columns:var(--node) minmax(0,1fr);
+    grid-template-rows:var(--index-line) auto auto;column-gap:16px;text-align:left;
+    padding:0 0 22px;min-height:calc(var(--index-line) + var(--node-gap) + var(--node) + 22px);
+  }
+  #method .hla-process-step:last-child {padding-bottom:0;min-height:calc(var(--index-line) + var(--node-gap) + var(--node));}
+  #method .hla-process-index {grid-column:1;grid-row:1;text-align:center;margin:0;}
+  #method .hla-process-node {grid-column:1;grid-row:2/4;margin:var(--node-gap) 0 0;align-self:start;}
+  #method .hla-process-label {grid-column:2;grid-row:2;justify-self:start;align-self:end;margin:4px 0;min-width:76px;text-align:center;font-size:17px;}
+  #method .hla-process-copy {grid-column:2;grid-row:3;align-self:start;font-size:14px;}
+  #method .hla-process-step:not(:last-child)::before {
+    top:calc(var(--index-line) + var(--node-gap) + var(--node));bottom:0;left:calc(var(--node)/2);
+    width:1.5px;height:auto;transform:translateX(-50%);
+  }
+  #method .hla-process-step:not(:last-child)::after {
+    top:auto;bottom:7px;left:calc(var(--node)/2);transform:translateX(-50%) rotate(135deg);
+  }
+}
+@media(prefers-reduced-motion:reduce) {#method .hla-process-panel {scroll-behavior:auto;}}
